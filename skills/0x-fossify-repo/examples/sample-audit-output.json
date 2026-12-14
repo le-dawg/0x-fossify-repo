@@ -1,0 +1,29 @@
+{
+  "repo": "/path/to/candidate-repo",
+  "is_git": true,
+  "commit_count": 14,
+  "remotes": ["origin\thttps://github.com/owner/candidate-repo.git (push)"],
+  "symlinks": [],
+  "noisy_build_or_log_paths": ["dist/bundle.js"],
+  "archetype_signals": {
+    "has_skill_md": false,
+    "detected_license": "MIT",
+    "manifest_licenses": {"package.json": "MIT"},
+    "license_mismatches": []
+  },
+  "working_tree_findings": [],
+  "history_findings": [
+    {
+      "kind": "secret",
+      "rule": "github_token",
+      "sha": "a1b2c3d4e5f6",
+      "path": "scripts/deploy.sh",
+      "line": 12
+    }
+  ],
+  "history_meta": {
+    "history_scope": "all_commits",
+    "suspicious_author_emails": ["dev@internal.corp"]
+  },
+  "broken_relative_links": []
+}
