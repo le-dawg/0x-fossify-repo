@@ -10,8 +10,10 @@ jobs:
   test-and-audit:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python-version: ["3.10", "3.12"]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,7 +21,11 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
+
+      - name: Validate SKILL.md frontmatter
+        run: |
+          python -c "import pathlib, re; text = pathlib.Path('skills/0x-fossify-repo/SKILL.md').read_text(encoding='utf-8'); m = re.match(r'^---\n(.*?)\n---\n(.*)', text, re.S); assert m, 'Missing YAML frontmatter'; fm = m.group(1); assert 'name: 0x-fossify-repo' in fm and 'description: Use when' in fm and len(fm) <= 1024, 'Invalid frontmatter'; words = len(text.split()); assert words <= 1500, f'Too many words: {words}'; print(f'SKILL.md OK ({words} words, {len(fm)} frontmatter chars)')"
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
